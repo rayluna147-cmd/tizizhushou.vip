@@ -228,9 +228,9 @@ const currentPath = Astro.url.pathname;
 
   .nav-dropdown {
     position: absolute;
-    top: calc(100% + 8px);
+    top: calc(100% + 6px);
     left: 50%;
-    transform: translateX(-50%) translateY(6px);
+    transform: translateX(-50%) translateY(4px);
     width: min(520px, 85vw);
     padding: 0.9rem;
     background: var(--navy-950);
@@ -238,13 +238,26 @@ const currentPath = Astro.url.pathname;
     border-radius: var(--radius-sm);
     box-shadow: var(--shadow-signal);
     opacity: 0;
+    visibility: hidden;
     pointer-events: none;
-    transition: opacity var(--dur-fast) ease, transform var(--dur-fast) ease;
+    z-index: 90;
+    transition: opacity var(--dur-fast) ease, transform var(--dur-fast) ease, visibility var(--dur-fast) ease;
+  }
+
+  /* 透明悬停桥接区，消除菜单按钮与下拉面板之间的鼠标移动空隙 */
+  .nav-dropdown::before {
+    content: '';
+    position: absolute;
+    top: -18px;
+    left: -16px;
+    right: -16px;
+    height: 20px;
   }
 
   .nav-item:hover .nav-dropdown,
   .nav-item:focus-within .nav-dropdown {
     opacity: 1;
+    visibility: visible;
     pointer-events: auto;
     transform: translateX(-50%) translateY(0);
   }
