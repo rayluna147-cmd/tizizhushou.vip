@@ -10,7 +10,9 @@
     "build:astro": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "audit": "node scripts/content-audit.mjs"
+    "audit": "node scripts/content-audit.mjs",
+    "indexnow:dry": "node scripts/indexnow-submit.mjs --dry-run",
+    "indexnow:submit": "node scripts/indexnow-submit.mjs"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.20",
