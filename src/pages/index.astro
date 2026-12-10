@@ -946,6 +946,8 @@ const homeJsonLd: Record<string, unknown>[] = [
   }
 
   .editorial-card {
+    min-width: 0;
+    overflow-wrap: anywhere;
     border: 1px solid var(--line-dark);
     border-radius: var(--radius-sm);
     background: var(--paper-50);
@@ -1072,7 +1074,7 @@ const homeJsonLd: Record<string, unknown>[] = [
     .os-grid,
     .editorial-grid,
     .knowledge-cards--2col {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
     .signal-path,
     .signal-path-slow {
