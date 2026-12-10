@@ -1,0 +1,199 @@
+---
+import { CLIENTS_DATA } from '../data/clients';
+
+const platforms = ['全部平台', 'Windows', 'Mac', 'Android', 'iOS', 'Linux'] as const;
+---
+
+<div class="client-selector" id="client-selector-root">
+  <div class="platform-tabs" role="tablist" aria-label="按操作系统筛选客户端">
+    {platforms.map((pf, idx) => (
+      <button
+        type="button"
+        role="tab"
+        aria-selected={idx === 0 ? 'true' : 'false'}
+        class={`platform-tab ${idx === 0 ? 'is-active' : ''}`}
+        data-platform={pf}
+      >
+        {pf}
+      </button>
+    ))}
+  </div>
+
+  <div class="client-grid">
+    {CLIENTS_DATA.map((client) => (
+      <article class="client-card" data-platforms={client.platforms.join(',')}>
+        <div class="client-card__top">
+          <div>
+            <h3><a href={client.url}>{client.name}</a></h3>
+            {client.alias && <small>{client.alias}</small>}
+          </div>
+          <span class="client-badge">{client.difficulty}</span>
+        </div>
+        <p class="client-card__desc">{client.summary}</p>
+        <div class="client-meta">
+          <span>内核：{client.core}</span>
+          <span>授权：{client.license}</span>
+        </div>
+        <div class="client-platforms">
+          {client.platforms.map((p) => (
+            <span class="pf-pill">{p}</span>
+          ))}
+        </div>
+        <a href={client.url} class="client-card__link">查看 {client.name} 配置教程 →</a>
+      </article>
+    ))}
+  </div>
+</div>
+
+<style>
+  .platform-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.4rem;
+  }
+
+  .platform-tab {
+    min-height: 40px;
+    padding: 0.45rem 1rem;
+    border-radius: var(--radius-xs);
+    border: 1px solid var(--line-dark-strong);
+    background: var(--paper-50);
+    color: var(--ink-dark);
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--dur-fast) ease;
+  }
+
+  .platform-tab:hover,
+  .platform-tab.is-active {
+    background: var(--navy-900);
+    border-color: var(--navy-900);
+    color: var(--signal-lime);
+  }
+
+  .client-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .client-card {
+    border: 1px solid var(--line-dark);
+    border-radius: var(--radius-sm);
+    background: var(--paper-50);
+    padding: 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .client-card.is-hidden {
+    display: none;
+  }
+
+  .client-card__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .client-card__top h3 {
+    margin: 0;
+    font-size: 1.05rem;
+  }
+
+  .client-card__top small {
+    font-size: 0.76rem;
+    color: var(--ink-subtle);
+  }
+
+  .client-badge {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 3px;
+    background: rgba(49, 91, 255, 0.1);
+    color: var(--electric-blue);
+    white-space: nowrap;
+  }
+
+  .client-card__desc {
+    margin: 0;
+    font-size: 0.86rem;
+    color: var(--ink-muted);
+    line-height: 1.6;
+  }
+
+  .client-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    font-size: 0.76rem;
+    color: var(--ink-subtle);
+    font-family: var(--font-mono);
+  }
+
+  .client-platforms {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .pf-pill {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    padding: 0.16rem 0.45rem;
+    border: 1px solid var(--line-dark);
+    border-radius: 3px;
+    background: #fff;
+  }
+
+  .client-card__link {
+    margin-top: auto;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--electric-blue);
+  }
+
+  .client-card__link:hover {
+    color: var(--signal-orange);
+  }
+
+  @media (max-width: 960px) {
+    .client-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 620px) {
+    .client-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  const root = document.getElementById('client-selector-root');
+  if (root) {
+    const tabs = Array.from(root.querySelectorAll('.platform-tab')) as HTMLButtonElement[];
+    const cards = Array.from(root.querySelectorAll('.client-card')) as HTMLElement[];
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const pf = tab.dataset.platform || '全部平台';
+        tabs.forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        cards.forEach((card) => {
+          const list = (card.dataset.platforms || '').split(',');
+          card.classList.toggle('is-hidden', pf !== '全部平台' && !list.includes(pf));
+        });
+      });
+    });
+  }
+</script>

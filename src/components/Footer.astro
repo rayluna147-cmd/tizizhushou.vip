@@ -1,0 +1,201 @@
+---
+import { SITE } from '../data/site';
+import { getAllBrands } from '../lib/brands';
+
+const brands = getAllBrands();
+---
+
+<footer class="site-footer band-dark atlas-grid-dark" data-pagefind-ignore>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="kicker kicker--lime">NIGHT ROUTE ATLAS · {SITE.currentYear}</span>
+        <h2>{SITE.name} <span>{SITE.englishName}</span></h2>
+        <p class="footer-slogan">{SITE.slogan}</p>
+        <p class="footer-disclosure">{SITE.editorialDisclosure}</p>
+      </div>
+
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h3>梯子品牌（按推荐顺序）</h3>
+          <ul>
+            {brands.map((b) => (
+              <li>
+                <a href={`/brands/${b.slug}/`}>
+                  0{b.rank} {b.name}测评
+                </a>
+              </li>
+            ))}
+            <li><a href="/brands/">全部品牌数据库</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>选购与对比专题</h3>
+          <ul>
+            <li><a href="/tizi-tuijian-2026/">2026 梯子推荐总榜</a></li>
+            <li><a href="/tizi-ranking/">梯子排行榜</a></li>
+            <li><a href="/tizi-compare/">梯子横向对比</a></li>
+            <li><a href="/tizi-buying-guide/">梯子购买指南</a></li>
+            <li><a href="/tizi-price-guide/">梯子价格与流量对比</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>线路、IP 与协议</h3>
+          <ul>
+            <li><a href="/routes/relay/">中转梯子</a></li>
+            <li><a href="/routes/bgp/">BGP 梯子</a></li>
+            <li><a href="/routes/direct/">直连梯子</a></li>
+            <li><a href="/ip/native/">原生 IP 梯子</a></li>
+            <li><a href="/ip/home-broadband/">家宽 IP 梯子</a></li>
+            <li><a href="/ip/residential/">住宅 IP 梯子</a></li>
+            <li><a href="/protocol/v2ray/">V2Ray / SS / SSR / Trojan</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>设备与客户端教程</h3>
+          <ul>
+            <li><a href="/devices/windows/">Windows 梯子</a></li>
+            <li><a href="/devices/mac/">Mac 梯子</a></li>
+            <li><a href="/devices/android/">Android 安卓梯子</a></li>
+            <li><a href="/devices/ios/">iOS / iPhone 梯子</a></li>
+            <li><a href="/devices/linux/">Linux 梯子</a></li>
+            <li><a href="/clients/clash/">Clash 生态指南</a></li>
+            <li><a href="/clients/shadowrocket/">Shadowrocket 小火箭</a></li>
+            <li><a href="/tutorials/import-subscription/">订阅导入与排错</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-meta">
+        <span>© {SITE.currentYear} {SITE.name} ({SITE.domain})</span>
+        <span>·</span>
+        <span>资料更新：{SITE.updatedAt}</span>
+      </div>
+      <div class="footer-links">
+        <a href="/search/">站内搜索</a>
+        <a href="/sitemap/">HTML 网站地图</a>
+        <a href="/sitemap-index.xml">XML Sitemap</a>
+        <a href="/rss.xml">RSS 订阅</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--line-light);
+    padding-top: clamp(3rem, 6vw, 4.5rem);
+    padding-bottom: 2rem;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 2fr);
+    gap: 2.5rem;
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid var(--line-light);
+  }
+
+  .footer-brand h2 {
+    margin: 0.5rem 0 0.75rem;
+    font-family: var(--font-display);
+    font-size: 1.7rem;
+  }
+
+  .footer-brand h2 span {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--signal-lime);
+    margin-left: 0.4rem;
+    font-weight: 500;
+  }
+
+  .footer-slogan {
+    margin: 0 0 1rem;
+    color: var(--ink-light);
+    font-size: 0.95rem;
+  }
+
+  .footer-disclosure {
+    margin: 0;
+    font-size: 0.82rem;
+    color: var(--ink-light-subtle);
+    line-height: 1.65;
+  }
+
+  .footer-cols {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .footer-col h3 {
+    margin: 0 0 0.85rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    color: var(--signal-lime);
+  }
+
+  .footer-col ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.48rem;
+  }
+
+  .footer-col a {
+    font-size: 0.85rem;
+    color: var(--ink-light-muted);
+    transition: color var(--dur-fast) ease;
+  }
+
+  .footer-col a:hover {
+    color: var(--signal-lime);
+  }
+
+  .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding-top: 1.4rem;
+    font-size: 0.8rem;
+    color: var(--ink-light-subtle);
+  }
+
+  .footer-meta,
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    align-items: center;
+  }
+
+  .footer-links a:hover {
+    color: var(--signal-lime);
+  }
+
+  @media (max-width: 1024px) {
+    .footer-top {
+      grid-template-columns: 1fr;
+    }
+    .footer-cols {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 520px) {
+    .footer-cols {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

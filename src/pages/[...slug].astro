@@ -1,0 +1,67 @@
+---
+import { render } from 'astro:content';
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import { getAllArticles, CATEGORY_HUB_MAP, normalizeUrlToSlug, type ArticleEntry } from '../lib/articles';
+
+export async function getStaticPaths() {
+  const articles = await getAllArticles();
+  return articles.map((entry) => ({
+    params: { slug: normalizeUrlToSlug(entry.data.url) },
+    props: { entry, allArticles: articles },
+  }));
+}
+
+interface Props {
+  entry: ArticleEntry;
+  allArticles: ArticleEntry[];
+}
+
+const { entry, allArticles } = Astro.props;
+const { Content, headings } = await render(entry);
+const hub = CATEGORY_HUB_MAP[entry.data.category] ?? { label: entry.data.categoryLabel, href: '/' };
+
+const sameCategory = allArticles.filter((a) => a.data.category === entry.data.category);
+const idxInCat = sameCategory.findIndex((a) => a.data.url === entry.data.url);
+const prevEntry = idxInCat > 0 ? sameCategory[idxInCat - 1] : null;
+const nextEntry = idxInCat >= 0 && idxInCat < sameCategory.length - 1 ? sameCategory[idxInCat + 1] : null;
+
+const explicitRelated = entry.data.relatedUrls
+  .map((u) => allArticles.find((a) => a.data.url === u))
+  .filter((a): a is ArticleEntry => Boolean(a));
+
+const fallbackRelated = allArticles.filter(
+  (a) => a.data.url !== entry.data.url && !explicitRelated.some((r) => r.data.url === a.data.url)
+);
+
+const relatedArticles = [...explicitRelated, ...fallbackRelated.filter((a) => a.data.category === entry.data.category), ...fallbackRelated]
+  .slice(0, 6)
+  .map((a) => ({
+    title: a.data.title,
+    url: a.data.url,
+    categoryLabel: a.data.categoryLabel,
+    description: a.data.description,
+  }));
+---
+
+<ArticleLayout
+  title={entry.data.title}
+  seoTitle={entry.data.seoTitle}
+  description={entry.data.description}
+  url={entry.data.url}
+  categoryLabel={hub.label}
+  categoryHref={hub.href}
+  primaryKeyword={entry.data.primaryKeyword}
+  secondaryKeywords={entry.data.secondaryKeywords}
+  updatedAt={entry.data.updatedAt}
+  publishedAt={entry.data.publishedAt}
+  author={entry.data.author}
+  brandSlug={entry.data.brandSlug}
+  headings={headings}
+  faqs={entry.data.faqs}
+  howtoSteps={entry.data.howtoSteps}
+  relatedArticles={relatedArticles}
+  prevArticle={prevEntry ? { title: prevEntry.data.title, url: prevEntry.data.url } : null}
+  nextArticle={nextEntry ? { title: nextEntry.data.title, url: nextEntry.data.url } : null}
+>
+  <Content />
+</ArticleLayout>

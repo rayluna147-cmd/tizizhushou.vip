@@ -1,0 +1,142 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BrandComparator from '../../components/BrandComparator.astro';
+import { SITE } from '../../data/site';
+import { getAllBrands } from '../../lib/brands';
+
+const brands = getAllBrands();
+const itemListJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: '梯子助手品牌测评索引',
+  numberOfItems: brands.length,
+  itemListElement: brands.map((b) => ({
+    '@type': 'ListItem',
+    position: b.rank,
+    name: b.name,
+    url: new URL(`/brands/${b.slug}/`, SITE.domain).toString(),
+  })),
+};
+---
+
+<BaseLayout
+  title="梯子测评与品牌数据库 2026：六家主推品牌套餐与优惠码汇总 - 梯子助手"
+  description="梯子助手品牌数据库与独立测评索引，按编辑推荐顺序展示光年梯、极连云、快狸、速界、边缘节点与可信云的公开套餐、流量、优惠码与官网入口。"
+  canonicalPath="/brands/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '品牌测评数据库', url: '/brands/' },
+  ]}
+  jsonLd={[itemListJsonLd]}
+>
+  <section class="section band-dark atlas-grid-dark">
+    <div class="container">
+      <span class="kicker kicker--lime">BRAND DATABASE · 可扩展品牌库</span>
+      <h1 style="margin: 0.7rem 0 0.9rem; font-family: var(--font-display); font-size: var(--text-2xl);">
+        2026 梯子品牌测评与套餐数据库
+      </h1>
+      <p style="margin: 0 0 1.4rem; max-width: 780px; color: var(--ink-light-muted);">
+        按本期编辑推荐顺序收录全部主推品牌。每家品牌均配有约 5000 字独立深度测评、真实公开套餐结构、优惠码与注意事项。
+      </p>
+      <div class="disclosure-bar">{SITE.editorialDisclosure}</div>
+    </div>
+  </section>
+
+  <section class="section band-paper">
+    <div class="container">
+      <div class="brands-list">
+        {brands.map((brand) => (
+          <article class="brand-row-card">
+            <div class="brand-row-card__head">
+              <div>
+                <span class="kicker kicker--blue">RANK 0{brand.rank} · {brand.highlightTag}</span>
+                <h2><a href={`/brands/${brand.slug}/`}>{brand.name}测评（{brand.englishName}）</a></h2>
+              </div>
+              <div class="brand-row-card__actions">
+                <button type="button" class="coupon-chip" data-copy-code={brand.couponCode}>
+                  优惠码：{brand.couponCode}
+                </button>
+                <a href={`/brands/${brand.slug}/`} class="btn btn--outline-dark">阅读完整测评</a>
+                <a href={brand.officialUrl} target="_blank" rel="noopener noreferrer nofollow" class="btn btn--primary">
+                  官网入口 ↗
+                </a>
+              </div>
+            </div>
+            <p>{brand.summary}</p>
+            <p style="font-size: 0.86rem; color: var(--ink-muted);"><strong>推荐依据：</strong>{brand.rankingReason}</p>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>套餐</th>
+                    <th>价格</th>
+                    <th>周期</th>
+                    <th>流量</th>
+                    <th>备注</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {brand.plans.map((p) => (
+                    <tr>
+                      <td><strong>{p.name}</strong></td>
+                      <td>{p.priceDisplay}</td>
+                      <td>{p.billingCycleLabel}</td>
+                      <td>{p.trafficDisplay}</td>
+                      <td>{p.note}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section band-paper-alt">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="kicker kicker--blue">INTERACTIVE MATRIX</span>
+          <h2 class="section-head__title">多品牌横向参数对比</h2>
+        </div>
+      </div>
+      <BrandComparator />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .brands-list {
+    display: grid;
+    gap: 1.75rem;
+  }
+  .brand-row-card {
+    border: 1px solid var(--line-dark);
+    border-radius: var(--radius-md);
+    background: var(--paper-50);
+    padding: clamp(1.2rem, 2.5vw, 1.75rem);
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+  .brand-row-card__head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  .brand-row-card__head h2 {
+    margin: 0.35rem 0 0;
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+  }
+  .brand-row-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    align-items: center;
+  }
+</style>

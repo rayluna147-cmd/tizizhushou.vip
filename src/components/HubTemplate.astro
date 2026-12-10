@@ -1,0 +1,118 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import type { ArticleEntry } from '../lib/articles';
+import type { BreadcrumbItem } from './SeoHead.astro';
+
+export interface Props {
+  title: string;
+  seoTitle: string;
+  description: string;
+  canonicalPath: string;
+  kicker: string;
+  articles: ArticleEntry[];
+  breadcrumbs: BreadcrumbItem[];
+}
+
+const { title, seoTitle, description, canonicalPath, kicker, articles, breadcrumbs } = Astro.props;
+---
+
+<BaseLayout title={seoTitle} description={description} canonicalPath={canonicalPath} breadcrumbs={breadcrumbs}>
+  <section class="hub-hero band-dark atlas-grid-dark">
+    <div class="container">
+      <span class="kicker kicker--lime">{kicker}</span>
+      <h1>{title}</h1>
+      <p>{description}</p>
+    </div>
+  </section>
+
+  <slot name="before-list" />
+
+  <section class="section band-paper">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="kicker kicker--blue">TOPIC INDEX</span>
+          <h2 class="section-head__title">本栏目深度专题（共 {articles.length} 篇）</h2>
+        </div>
+      </div>
+
+      <div class="hub-grid">
+        {articles.map((art, i) => (
+          <article class="hub-card">
+            <span class="hub-card__num">0{i + 1} · {art.data.primaryKeyword}</span>
+            <h3><a href={art.data.url}>{art.data.title}</a></h3>
+            <p>{art.data.description}</p>
+            <div class="hub-card__foot">
+              <span>更新：{art.data.updatedAt}</span>
+              <a href={art.data.url}>阅读全文 →</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hub-hero {
+    padding-block: clamp(2.5rem, 5vw, 4rem);
+  }
+  .hub-hero h1 {
+    margin: 0.75rem 0 0.85rem;
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+  }
+  .hub-hero p {
+    margin: 0;
+    max-width: 760px;
+    color: var(--ink-light-muted);
+  }
+  .hub-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.15rem;
+  }
+  .hub-card {
+    border: 1px solid var(--line-dark);
+    border-radius: var(--radius-sm);
+    background: var(--paper-50);
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+  .hub-card__num {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--electric-blue);
+    font-weight: 700;
+  }
+  .hub-card h3 {
+    margin: 0;
+    font-size: 1.15rem;
+    line-height: 1.35;
+  }
+  .hub-card p {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+  }
+  .hub-card__foot {
+    margin-top: auto;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--line-dark);
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.82rem;
+    color: var(--ink-subtle);
+  }
+  .hub-card__foot a {
+    color: var(--electric-blue);
+    font-weight: 700;
+  }
+  @media (max-width: 760px) {
+    .hub-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

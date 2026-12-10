@@ -1,0 +1,253 @@
+---
+import { getAllBrands } from '../lib/brands';
+
+const brands = getAllBrands();
+---
+
+<div class="compare-widget" id="brand-compare-root">
+  <div class="compare-picker" role="group" aria-label="勾选要对比的品牌">
+    <span class="compare-picker__label">选择对比品牌（可自由勾选 2—{brands.length} 家）：</span>
+    <div class="compare-checks">
+      {brands.map((b) => (
+        <label class="compare-check">
+          <input type="checkbox" value={b.slug} checked />
+          <span>0{b.rank} {b.name}</span>
+        </label>
+      ))}
+    </div>
+  </div>
+
+  <div class="table-scroll">
+    <table class="data-table compare-table">
+      <thead>
+        <tr>
+          <th>对比维度</th>
+          {brands.map((b) => (
+            <th data-col-brand={b.slug}>
+              <div class="cmp-th">
+                <span class="cmp-rank">RANK 0{b.rank}</span>
+                <a href={`/brands/${b.slug}/`}>{b.name}</a>
+              </div>
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>优惠码</th>
+          {brands.map((b) => (
+            <td data-col-brand={b.slug}>
+              <button type="button" class="coupon-chip" data-copy-code={b.couponCode}>
+                {b.couponCode}
+              </button>
+            </td>
+          ))}
+        </tr>
+        <tr>
+          <th>月付起步价</th>
+          {brands.map((b) => {
+            const monthly = b.plans.filter((p) => p.billingCycle === 'monthly');
+            const minP = monthly.length ? monthly.reduce((a, c) => (a.price < c.price ? a : c)) : null;
+            return (
+              <td data-col-brand={b.slug}>
+                {minP ? (
+                  <>
+                    <strong>{minP.priceDisplay}</strong>
+                    <br />
+                    <small>{minP.name} · {minP.trafficDisplay}</small>
+                  </>
+                ) : (
+                  '未提供'
+                )}
+              </td>
+            );
+          })}
+        </tr>
+        <tr>
+          <th>限时年付方案</th>
+          {brands.map((b) => {
+            const yp = b.plans.find((p) => p.billingCycle === 'yearly');
+            return (
+              <td data-col-brand={b.slug}>
+                {yp ? (
+                  <>
+                    <strong>{yp.priceDisplay}</strong>
+                    <br />
+                    <small>{yp.name} · {yp.trafficDisplay}</small>
+                  </>
+                ) : (
+                  '未提供'
+                )}
+              </td>
+            );
+          })}
+        </tr>
+        <tr>
+          <th>一次性不限时套餐</th>
+          {brands.map((b) => {
+            const op = b.plans.find((p) => p.billingCycle === 'one-time');
+            return (
+              <td data-col-brand={b.slug}>
+                {op ? (
+                  <>
+                    <strong>{op.priceDisplay}</strong>
+                    <br />
+                    <small>{op.trafficDisplay}</small>
+                  </>
+                ) : (
+                  '未提供'
+                )}
+              </td>
+            );
+          })}
+        </tr>
+        <tr>
+          <th>完整套餐档位</th>
+          {brands.map((b) => (
+            <td data-col-brand={b.slug}>
+              <ul class="cmp-plan-list">
+                {b.plans.map((p) => (
+                  <li>
+                    {p.name}：{p.priceDisplay}（{p.trafficDisplay}）
+                  </li>
+                ))}
+              </ul>
+            </td>
+          ))}
+        </tr>
+        <tr>
+          <th>线路类型资料</th>
+          {brands.map((b) => (
+            <td data-col-brand={b.slug}>{b.routeType}</td>
+          ))}
+        </tr>
+        <tr>
+          <th>协议支持资料</th>
+          {brands.map((b) => (
+            <td data-col-brand={b.slug}>{b.protocolsDisplay}</td>
+          ))}
+        </tr>
+        <tr>
+          <th>客户端支持资料</th>
+          {brands.map((b) => (
+            <td data-col-brand={b.slug}>{b.clientsDisplay}</td>
+          ))}
+        </tr>
+        <tr>
+          <th>官方入口与测评</th>
+          {brands.map((b) => (
+            <td data-col-brand={b.slug}>
+              <div class="cmp-actions">
+                <a href={b.officialUrl} target="_blank" rel="noopener noreferrer nofollow" class="btn btn--primary">
+                  官网入口 ↗
+                </a>
+                <a href={`/brands/${b.slug}/`} class="btn btn--outline-dark">
+                  详细测评
+                </a>
+              </div>
+            </td>
+          ))}
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<style>
+  .compare-widget {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .compare-picker {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+    padding: 0.9rem 1.1rem;
+    border: 1px solid var(--line-dark);
+    border-radius: var(--radius-sm);
+    background: var(--paper-50);
+  }
+
+  .compare-picker__label {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--ink-dark);
+  }
+
+  .compare-checks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+
+  .compare-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.32rem 0.65rem;
+    border: 1px solid var(--line-dark-strong);
+    border-radius: 4px;
+    background: #fff;
+    font-size: 0.84rem;
+    cursor: pointer;
+  }
+
+  .cmp-th {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .cmp-rank {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--electric-blue);
+  }
+
+  .cmp-th a {
+    font-size: 1rem;
+    color: var(--ink-dark);
+  }
+
+  .cmp-plan-list {
+    margin: 0;
+    padding-left: 1rem;
+    font-size: 0.8rem;
+    line-height: 1.55;
+    min-width: 175px;
+  }
+
+  .cmp-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .cmp-actions .btn {
+    min-height: 36px;
+    padding: 0.35rem 0.75rem;
+    font-size: 0.8rem;
+  }
+
+  .is-col-hidden {
+    display: none;
+  }
+</style>
+
+<script>
+  const root = document.getElementById('brand-compare-root');
+  if (root) {
+    const checkboxes = Array.from(root.querySelectorAll('input[type="checkbox"]')) as HTMLInputElement[];
+    const updateCols = () => {
+      const checked = new Set(checkboxes.filter((c) => c.checked).map((c) => c.value));
+      root.querySelectorAll('[data-col-brand]').forEach((cell) => {
+        const slug = cell.getAttribute('data-col-brand') || '';
+        cell.classList.toggle('is-col-hidden', !checked.has(slug));
+      });
+    };
+    checkboxes.forEach((cb) => cb.addEventListener('change', updateCols));
+  }
+</script>

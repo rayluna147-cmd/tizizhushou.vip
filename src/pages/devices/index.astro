@@ -1,0 +1,19 @@
+---
+import HubTemplate from '../../components/HubTemplate.astro';
+import { getArticlesByCategory } from '../../lib/articles';
+
+const articles = await getArticlesByCategory('device');
+---
+
+<HubTemplate
+  title="全平台设备梯子使用指南：Windows、Mac、Android、iOS、Linux"
+  seoTitle="各设备梯子使用指南：Windows、Mac、安卓、iPhone、Linux 客户端与配置 - 梯子助手"
+  description="按操作系统汇总梯子客户端推荐、订阅导入方法、系统代理/TUN 权限与日常排错清单。"
+  canonicalPath="/devices/"
+  kicker="DEVICE GUIDES · 设备指南"
+  articles={articles}
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '设备使用指南', url: '/devices/' },
+  ]}
+/>

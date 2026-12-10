@@ -1,0 +1,19 @@
+---
+import HubTemplate from '../../components/HubTemplate.astro';
+import { getArticlesByCategory } from '../../lib/articles';
+
+const articles = await getArticlesByCategory('tutorial');
+---
+
+<HubTemplate
+  title="梯子使用教程与故障排查：订阅导入、节点选择与速度优化"
+  seoTitle="梯子使用教程：订阅怎么导入、连接失败与速度慢排查指南 - 梯子助手"
+  description="从新手首次导入订阅链接、挑选合适节点，到解决订阅更新失败、无法连接、速度慢与多设备兼容性问题的实战教程。"
+  canonicalPath="/tutorials/"
+  kicker="FIELD MANUALS · 使用教程"
+  articles={articles}
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '使用教程与排错', url: '/tutorials/' },
+  ]}
+/>

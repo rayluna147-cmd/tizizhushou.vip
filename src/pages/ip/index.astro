@@ -1,0 +1,19 @@
+---
+import HubTemplate from '../../components/HubTemplate.astro';
+import { getArticlesByCategory } from '../../lib/articles';
+
+const articles = await getArticlesByCategory('ip');
+---
+
+<HubTemplate
+  title="梯子 IP 类型专题：原生 IP、家宽 IP 与住宅 IP 详解"
+  seoTitle="原生IP、家宽IP与住宅IP梯子专题：定义、区别与风控原理 - 梯子助手"
+  description="深入辨析原生 IP、广播 IP、机房 IP、家宽 IP 与住宅 IP 的 ASN 归属、WHOIS 逻辑与实际使用边界。"
+  canonicalPath="/ip/"
+  kicker="IP INTELLIGENCE · IP 类型知识"
+  articles={articles}
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: 'IP 类型专题', url: '/ip/' },
+  ]}
+/>

@@ -1,0 +1,67 @@
+:root {
+  /* NIGHT ROUTE ATLAS — 夜航信号图鉴 核心色板 */
+  --navy-950: #0b1321;
+  --navy-900: #101b2d;
+  --navy-850: #16243b;
+  --navy-800: #1e314f;
+  --navy-700: #2b4266;
+
+  --paper-50: #fbf9f4;
+  --paper-100: #f2eee5;
+  --paper-200: #e5dfd1;
+  --paper-300: #d4ccb9;
+
+  --electric-blue: #315bff;
+  --electric-blue-hover: #2148e5;
+  --signal-lime: #d7f36b;
+  --signal-orange: #ff7058;
+
+  /* 文本与语义色 */
+  --ink-dark: #101b2d;
+  --ink-muted: #46556d;
+  --ink-subtle: #66758c;
+
+  --ink-light: #f2eee5;
+  --ink-light-muted: #b6c2d4;
+  --ink-light-subtle: #8294ae;
+
+  --line-dark: rgba(16, 27, 45, 0.14);
+  --line-dark-strong: rgba(16, 27, 45, 0.28);
+  --line-light: rgba(242, 238, 229, 0.14);
+  --line-light-strong: rgba(242, 238, 229, 0.28);
+
+  /* 字体体系 */
+  --font-display: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', Georgia, serif;
+  --font-sans: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+
+  /* 排版尺度 */
+  --text-xs: 0.78rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-md: 1.125rem;
+  --text-lg: 1.35rem;
+  --text-xl: 1.75rem;
+  --text-2xl: clamp(1.9rem, 3.2vw, 2.75rem);
+  --text-hero: clamp(2.25rem, 5.2vw, 4.35rem);
+
+  /* 布局间距 */
+  --container-max: 1280px;
+  --container-narrow: 920px;
+  --gutter: clamp(1rem, 3vw, 2.25rem);
+  --section-py: clamp(3.25rem, 6vw, 5.5rem);
+
+  /* 圆角与阴影 */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --shadow-editorial: 0 12px 32px rgba(16, 27, 45, 0.08);
+  --shadow-signal: 0 20px 48px rgba(11, 19, 33, 0.34);
+
+  /* 动效 */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 180ms;
+  --dur-base: 320ms;
+  --dur-slow: 680ms;
+}

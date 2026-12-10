@@ -1,0 +1,104 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getAllArticles, CATEGORY_HUB_MAP } from '../lib/articles';
+import { getAllBrands } from '../lib/brands';
+
+const articles = await getAllArticles();
+const brands = getAllBrands();
+const groups = Object.entries(CATEGORY_HUB_MAP).map(([key, meta]) => ({
+  key,
+  ...meta,
+  items: articles.filter((a) => a.data.category === key),
+}));
+---
+
+<BaseLayout
+  title="HTML 网站地图：全站专题与品牌测评总索引 - 梯子助手"
+  description="梯子助手完整 HTML 网站地图，收录首页、品牌测评数据库、线路与 IP 专题、协议指南、客户端教程与五大操作系统配置页面。"
+  canonicalPath="/sitemap/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: 'HTML 网站地图', url: '/sitemap/' },
+  ]}
+>
+  <section class="section band-dark atlas-grid-dark">
+    <div class="container">
+      <span class="kicker kicker--lime">SITE DIRECTORY</span>
+      <h1 style="margin: 0.7rem 0 0.75rem; font-family: var(--font-display); font-size: var(--text-2xl);">
+        梯子助手全站 HTML 网站地图
+      </h1>
+      <p style="margin: 0; color: var(--ink-light-muted);">
+        共收录 {brands.length} 家品牌档案、{articles.length} 篇深度原创专题与测评文章。同步提供 <a href="/sitemap-index.xml" style="color: var(--signal-lime); text-decoration: underline;">XML Sitemap</a> 与 <a href="/rss.xml" style="color: var(--signal-lime); text-decoration: underline;">RSS 订阅</a>。
+      </p>
+    </div>
+  </section>
+
+  <section class="section band-paper">
+    <div class="container sitemap-grid">
+      <div class="sitemap-block">
+        <h2>核心入口与栏目</h2>
+        <ul>
+          <li><a href="/">首页 — 梯子推荐 2026</a></li>
+          <li><a href="/brands/">品牌数据库与横向对比</a></li>
+          <li><a href="/routes/">线路类型专题目录</a></li>
+          <li><a href="/ip/">IP 类型专题目录</a></li>
+          <li><a href="/protocol/">协议技术专题目录</a></li>
+          <li><a href="/clients/">客户端专题与选择器</a></li>
+          <li><a href="/devices/">五大设备指南目录</a></li>
+          <li><a href="/tutorials/">使用教程与排错目录</a></li>
+          <li><a href="/search/">站内中文搜索</a></li>
+        </ul>
+      </div>
+
+      {groups.map((g) => (
+        <div class="sitemap-block">
+          <h2><a href={g.href}>{g.label}（{g.items.length}）</a></h2>
+          <ul>
+            {g.items.map((item) => (
+              <li>
+                <a href={item.data.url}>{item.data.title}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .sitemap-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+  .sitemap-block {
+    border: 1px solid var(--line-dark);
+    border-radius: var(--radius-sm);
+    background: var(--paper-50);
+    padding: 1.25rem;
+  }
+  .sitemap-block h2 {
+    margin: 0 0 0.85rem;
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--line-dark);
+  }
+  .sitemap-block ul {
+    margin: 0;
+    padding-left: 1.15rem;
+    display: grid;
+    gap: 0.45rem;
+    font-size: 0.9rem;
+  }
+  .sitemap-block a:hover {
+    color: var(--electric-blue);
+    text-decoration: underline;
+  }
+  @media (max-width: 760px) {
+    .sitemap-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

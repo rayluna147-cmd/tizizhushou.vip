@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="页面未找到 (404) - 梯子助手"
+  description="您访问的页面不存在或已迁移，请返回梯子助手首页或使用站内搜索查找所需内容。"
+  canonicalPath="/404"
+  noindex={true}
+>
+  <section class="section band-dark atlas-grid-dark" style="min-height: 60vh; display: grid; place-items: center;">
+    <div class="container container--narrow" style="text-align: center;">
+      <span class="kicker kicker--orange">SIGNAL LOST · ERROR 404</span>
+      <h1 style="margin: 0.85rem 0 1rem; font-family: var(--font-display); font-size: clamp(2rem, 5vw, 3.5rem);">
+        当前信号坐标未找到页面
+      </h1>
+      <p style="margin: 0 auto 2rem; max-width: 560px; color: var(--ink-light-muted);">
+        您访问的链接可能已更改或拼写有误。可以直接返回首页查看 2026 梯子推荐，或通过站内搜索定位客户端与线路专题。
+      </p>
+      <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem;">
+        <a href="/" class="btn btn--lime">返回梯子助手首页</a>
+        <a href="/search/" class="btn btn--outline-light">使用站内搜索</a>
+        <a href="/sitemap/" class="btn btn--outline-light">查看全站地图</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

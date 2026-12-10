@@ -1,0 +1,209 @@
+---
+---
+
+<div class="route-diagram" id="route-diagram-root">
+  <div class="route-diagram__header">
+    <div>
+      <span class="kicker kicker--lime">TECHNICAL SCHEMATIC · 技术原理示意图</span>
+      <h3>中转、BGP 与直连线路的路由结构差异</h3>
+    </div>
+    <span class="route-diagram__note">注：本图为通用网络技术示意图，不代表任何具体品牌的实际线路结构。</span>
+  </div>
+
+  <div class="route-tabs" role="tablist" aria-label="切换线路原理示意">
+    <button type="button" class="route-tab is-active" data-route-mode="relay" aria-selected="true">
+      01 中转线路（Relay）
+    </button>
+    <button type="button" class="route-tab" data-route-mode="bgp" aria-selected="false">
+      02 BGP 多线入口
+    </button>
+    <button type="button" class="route-tab" data-route-mode="direct" aria-selected="false">
+      03 公网直连（Direct）
+    </button>
+  </div>
+
+  <div class="route-canvas">
+    <svg viewBox="0 0 880 260" role="img" aria-label="中转、BGP 与直连网络路由技术原理示意图">
+      <defs>
+        <linearGradient id="sigBlue" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#315BFF" />
+          <stop offset="100%" stop-color="#D7F36B" />
+        </linearGradient>
+      </defs>
+
+      <!-- 坐标辅助线 -->
+      <g stroke="rgba(242,238,229,0.08)" stroke-width="1">
+        <line x1="0" y1="65" x2="880" y2="65" />
+        <line x1="0" y1="130" x2="880" y2="130" />
+        <line x1="0" y1="195" x2="880" y2="195" />
+      </g>
+
+      <!-- 通用起点与终点 -->
+      <g>
+        <rect x="28" y="96" width="136" height="68" rx="8" fill="#1E314F" stroke="#F2EEE5" stroke-opacity="0.3" />
+        <text x="96" y="126" text-anchor="middle" fill="#F2EEE5" font-size="14" font-weight="700">本地设备</text>
+        <text x="96" y="148" text-anchor="middle" fill="#8294AE" font-size="11">家庭/移动宽带</text>
+
+        <rect x="716" y="96" width="136" height="68" rx="8" fill="#1E314F" stroke="#D7F36B" />
+        <text x="784" y="126" text-anchor="middle" fill="#D7F36B" font-size="14" font-weight="700">目标服务</text>
+        <text x="784" y="148" text-anchor="middle" fill="#B6C2D4" font-size="11">海外网站 / API</text>
+      </g>
+
+      <!-- 模式 1: 中转 -->
+      <g class="route-layer" data-layer="relay">
+        <path d="M164 130 L306 130" stroke="url(#sigBlue)" stroke-width="3" stroke-dasharray="6 5" />
+        <path d="M446 130 L540 130" stroke="#D7F36B" stroke-width="3.5" />
+        <path d="M656 130 L716 130" stroke="#F2EEE5" stroke-opacity="0.55" stroke-width="2" />
+
+        <rect x="306" y="88" width="140" height="84" rx="8" fill="#315BFF" fill-opacity="0.22" stroke="#315BFF" stroke-width="1.5" />
+        <text x="376" y="122" text-anchor="middle" fill="#F2EEE5" font-size="14" font-weight="700">境内中转入口</text>
+        <text x="376" y="144" text-anchor="middle" fill="#D7F36B" font-size="11">汇聚与跨境转发</text>
+
+        <rect x="540" y="96" width="116" height="68" rx="8" fill="#16243B" stroke="#D7F36B" stroke-opacity="0.65" />
+        <text x="598" y="126" text-anchor="middle" fill="#F2EEE5" font-size="13" font-weight="700">海外落地节点</text>
+        <text x="598" y="146" text-anchor="middle" fill="#8294AE" font-size="11">出口 IP 所在</text>
+
+        <text x="440" y="232" text-anchor="middle" fill="#B6C2D4" font-size="12">
+          流量先进入境内中转节点，再经转发链路送达海外落地机，以降低公网跨境波动影响。
+        </text>
+      </g>
+
+      <!-- 模式 2: BGP -->
+      <g class="route-layer" data-layer="bgp" style="display:none">
+        <path d="M164 112 C220 72, 260 72, 310 105" stroke="#315BFF" stroke-width="2.5" fill="none" />
+        <path d="M164 130 L310 130" stroke="#D7F36B" stroke-width="3" fill="none" />
+        <path d="M164 148 C220 188, 260 188, 310 155" stroke="#FF7058" stroke-width="2.5" fill="none" />
+        <path d="M470 130 L560 130" stroke="#D7F36B" stroke-width="3" />
+        <path d="M668 130 L716 130" stroke="#F2EEE5" stroke-opacity="0.55" stroke-width="2" />
+
+        <rect x="310" y="84" width="160" height="92" rx="8" fill="#315BFF" fill-opacity="0.22" stroke="#D7F36B" stroke-width="1.5" />
+        <text x="390" y="118" text-anchor="middle" fill="#F2EEE5" font-size="14" font-weight="700">BGP 多线接入点</text>
+        <text x="390" y="140" text-anchor="middle" fill="#D7F36B" font-size="11">多运营商自治路由宣告</text>
+        <text x="390" y="158" text-anchor="middle" fill="#B6C2D4" font-size="10">电信 / 联通 / 移动智能选路</text>
+
+        <rect x="560" y="96" width="108" height="68" rx="8" fill="#16243B" stroke="#F2EEE5" stroke-opacity="0.4" />
+        <text x="614" y="126" text-anchor="middle" fill="#F2EEE5" font-size="13" font-weight="700">海外出口</text>
+        <text x="614" y="146" text-anchor="middle" fill="#8294AE" font-size="11">落地访问</text>
+
+        <text x="440" y="232" text-anchor="middle" fill="#B6C2D4" font-size="12">
+          BGP 多线机房同时接入多家运营商骨干网，通过边界网关协议动态选择更优路径，改善跨网访问体验。
+        </text>
+      </g>
+
+      <!-- 模式 3: 直连 -->
+      <g class="route-layer" data-layer="direct" style="display:none">
+        <path d="M164 130 C300 60, 420 200, 540 130" stroke="#FF7058" stroke-width="3" stroke-dasharray="8 6" fill="none" />
+        <path d="M664 130 L716 130" stroke="#F2EEE5" stroke-opacity="0.55" stroke-width="2" />
+
+        <text x="352" y="82" text-anchor="middle" fill="#FF7058" font-size="12" font-weight="700">公网国际出口（受晚高峰拥塞影响较大）</text>
+
+        <rect x="540" y="96" width="124" height="68" rx="8" fill="#16243B" stroke="#FF7058" stroke-width="1.5" />
+        <text x="602" y="126" text-anchor="middle" fill="#F2EEE5" font-size="13" font-weight="700">海外直连节点</text>
+        <text x="602" y="146" text-anchor="middle" fill="#8294AE" font-size="11">无境内中转跳点</text>
+
+        <text x="440" y="232" text-anchor="middle" fill="#B6C2D4" font-size="12">
+          设备直接通过本地运营商公网连接海外节点，结构简单、成本较低，但晚高峰波动高度依赖运营商路由质量。
+        </text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="route-diagram__links">
+    <a href="/routes/relay/" class="btn btn--outline-light">深入阅读：中转梯子专题 →</a>
+    <a href="/routes/bgp/" class="btn btn--outline-light">深入阅读：BGP 梯子专题 →</a>
+    <a href="/routes/direct/" class="btn btn--outline-light">深入阅读：直连梯子专题 →</a>
+  </div>
+</div>
+
+<style>
+  .route-diagram {
+    border: 1px solid var(--line-light);
+    border-radius: var(--radius-md);
+    background: var(--navy-950);
+    padding: clamp(1.2rem, 2.8vw, 2rem);
+  }
+
+  .route-diagram__header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .route-diagram__header h3 {
+    margin: 0.35rem 0 0;
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    color: var(--ink-light);
+  }
+
+  .route-diagram__note {
+    font-size: 0.78rem;
+    color: var(--signal-orange);
+    font-family: var(--font-mono);
+  }
+
+  .route-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.1rem;
+  }
+
+  .route-tab {
+    min-height: 40px;
+    padding: 0.45rem 0.95rem;
+    border-radius: var(--radius-xs);
+    border: 1px solid var(--line-light-strong);
+    background: rgba(242, 238, 229, 0.04);
+    color: var(--ink-light-muted);
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .route-tab.is-active,
+  .route-tab:hover {
+    background: var(--electric-blue);
+    border-color: var(--electric-blue);
+    color: #fff;
+  }
+
+  .route-canvas {
+    border: 1px solid var(--line-light);
+    border-radius: var(--radius-sm);
+    background: rgba(16, 27, 45, 0.7);
+    padding: 0.75rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .route-diagram__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+</style>
+
+<script>
+  const root = document.getElementById('route-diagram-root');
+  if (root) {
+    const tabs = Array.from(root.querySelectorAll('.route-tab')) as HTMLButtonElement[];
+    const layers = Array.from(root.querySelectorAll('.route-layer')) as SVGGElement[];
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const mode = tab.dataset.routeMode;
+        tabs.forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        layers.forEach((layer) => {
+          layer.style.display = layer.dataset.layer === mode ? '' : 'none';
+        });
+      });
+    });
+  }
+</script>

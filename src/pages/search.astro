@@ -1,0 +1,99 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="站内搜索：搜索梯子品牌、客户端、线路与协议专题 - 梯子助手"
+  description="使用梯子助手 Pagefind 中文站内搜索，快速查找光年梯、极连云、快狸、速界、边缘节点、可信云测评，以及 Clash、小火箭、中转线路、原生 IP 等专题。"
+  canonicalPath="/search/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '站内搜索', url: '/search/' },
+  ]}
+>
+  <section class="section band-dark atlas-grid-dark">
+    <div class="container container--narrow">
+      <span class="kicker kicker--lime">PAGEFIND FULL-TEXT SEARCH</span>
+      <h1 style="margin: 0.7rem 0 0.75rem; font-family: var(--font-display); font-size: var(--text-2xl);">
+        全站中文搜索
+      </h1>
+      <p style="margin: 0; color: var(--ink-light-muted);">
+        支持搜索品牌名、优惠码、客户端名称（如 Clash、小火箭、v2rayN、sing-box）、线路（中转、BGP、直连）与协议（SS、V2Ray、Trojan）。
+      </p>
+    </div>
+  </section>
+
+  <section class="section band-paper" data-pagefind-ignore>
+    <div class="container container--narrow">
+      <link href="/pagefind/pagefind-ui.css" rel="stylesheet" />
+      <div id="pagefind-search"></div>
+      <div class="search-tips">
+        <p><strong>热门搜索词：</strong></p>
+        <div class="search-chips">
+          <a href="/search/?q=光年梯">光年梯</a>
+          <a href="/search/?q=极连云">极连云</a>
+          <a href="/search/?q=年付">年付小包</a>
+          <a href="/search/?q=中转梯子">中转梯子</a>
+          <a href="/search/?q=原生IP">原生 IP</a>
+          <a href="/search/?q=Clash">Clash</a>
+          <a href="/search/?q=小火箭">小火箭</a>
+          <a href="/search/?q=Windows">Windows</a>
+          <a href="/search/?q=Linux">Linux</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline src="/pagefind/pagefind-ui.js"></script>
+  <script is:inline>
+    window.addEventListener('DOMContentLoaded', () => {
+      const container = document.getElementById('pagefind-search');
+      if (!container) return;
+      if (typeof PagefindUI !== 'undefined') {
+        const ui = new PagefindUI({
+          element: '#pagefind-search',
+          showSubResults: true,
+          showImages: false,
+          translations: {
+            placeholder: '输入关键词，例如：光年梯、中转梯子、Clash Verge、订阅导入...',
+            zero_results: '未找到与“[SEARCH_TERM]”直接匹配的内容，请尝试更简短的关键词。',
+            many_results: '共找到 [COUNT] 条相关结果',
+            one_result: '共找到 1 条相关结果',
+            clear_search: '清空',
+          },
+        });
+        const params = new URLSearchParams(window.location.search);
+        const q = params.get('q');
+        if (q) ui.triggerSearch(q);
+      } else {
+        container.innerHTML =
+          '<p style="padding:1rem;border:1px solid #ccc;border-radius:6px;">站内搜索索引需在生产构建（npm run build）后生效，当前开发模式可先浏览 <a href="/sitemap/" style="color:#315BFF;text-decoration:underline;">HTML 网站地图</a>。</p>';
+      }
+    });
+  </script>
+</BaseLayout>
+
+<style>
+  .search-tips {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line-dark);
+  }
+  .search-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.6rem;
+  }
+  .search-chips a {
+    padding: 0.35rem 0.75rem;
+    border: 1px solid var(--line-dark-strong);
+    border-radius: 4px;
+    background: var(--paper-50);
+    font-size: 0.85rem;
+  }
+  .search-chips a:hover {
+    border-color: var(--electric-blue);
+    color: var(--electric-blue);
+  }
+</style>

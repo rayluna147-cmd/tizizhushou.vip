@@ -1,0 +1,73 @@
+---
+import '../styles/tokens.css';
+import '../styles/global.css';
+import SeoHead, { type BreadcrumbItem } from '../components/SeoHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+export interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  ogType?: 'website' | 'article';
+  publishedAt?: string;
+  updatedAt?: string;
+  noindex?: boolean;
+  breadcrumbs?: BreadcrumbItem[];
+  jsonLd?: Record<string, unknown>[];
+}
+
+const props = Astro.props;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <SeoHead {...props} />
+  </head>
+  <body>
+    <Header />
+    <main id="main-content" data-pagefind-body>
+      <slot />
+    </main>
+    <Footer />
+    <button type="button" class="back-to-top" id="back-to-top" aria-label="回到顶部" title="回到顶部">↑</button>
+
+    <script>
+      // 全局优惠码复制
+      document.addEventListener('click', async (event) => {
+        const target = (event.target as HTMLElement)?.closest('[data-copy-code]') as HTMLElement | null;
+        if (!target) return;
+        const code = target.getAttribute('data-copy-code');
+        if (!code) return;
+        try {
+          await navigator.clipboard.writeText(code);
+          const original = target.textContent;
+          target.textContent = `已复制 ${code}`;
+          setTimeout(() => {
+            target.textContent = original;
+          }, 1800);
+        } catch {
+          // 降级选中
+        }
+      });
+
+      // 回到顶部
+      const topBtn = document.getElementById('back-to-top');
+      if (topBtn) {
+        const toggleTopBtn = () => {
+          if (window.scrollY > 420) {
+            topBtn.classList.add('is-visible');
+          } else {
+            topBtn.classList.remove('is-visible');
+          }
+        };
+        window.addEventListener('scroll', toggleTopBtn, { passive: true });
+        toggleTopBtn();
+        topBtn.addEventListener('click', () => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,343 @@
+---
+import { getAllBrands } from '../lib/brands';
+
+const brands = getAllBrands();
+const serializedBrands = JSON.stringify(brands);
+---
+
+<div class="selector-widget" id="tizi-selector-root" data-brands={serializedBrands}>
+  <div class="selector-controls">
+    <label class="selector-field">
+      <span>月均预算上限</span>
+      <select id="sel-budget">
+        <option value="all">不限预算</option>
+        <option value="15">¥15/月以内（低价起步）</option>
+        <option value="25">¥25/月以内（日常性价比）</option>
+        <option value="60">¥60/月以内（中高流量）</option>
+        <option value="150">¥150/月以内（大流量）</option>
+      </select>
+    </label>
+
+    <label class="selector-field">
+      <span>月流量需求</span>
+      <select id="sel-traffic">
+        <option value="all">不限流量</option>
+        <option value="50">≥ 50GB / 月</option>
+        <option value="100">≥ 100GB / 月</option>
+        <option value="250">≥ 250GB / 月</option>
+        <option value="500">≥ 500GB / 月</option>
+        <option value="1024">≥ 1TB / 月</option>
+      </select>
+    </label>
+
+    <label class="selector-field">
+      <span>计费方式</span>
+      <select id="sel-cycle">
+        <option value="all">全部计费周期</option>
+        <option value="monthly">月付套餐</option>
+        <option value="yearly">限时年付小包</option>
+        <option value="one-time">一次性不限时流量包</option>
+      </select>
+    </label>
+
+    <label class="selector-field">
+      <span>常用设备 / 客户端</span>
+      <select id="sel-client">
+        <option value="all">不限（按官网实际说明）</option>
+        <option value="verified-only">仅看已公开核验支持列表</option>
+      </select>
+    </label>
+
+    <label class="selector-field">
+      <span>线路 / 协议核验</span>
+      <select id="sel-route">
+        <option value="all">全部（含未公开标注项）</option>
+        <option value="verified-only">仅看已公开核验线路与协议</option>
+      </select>
+    </label>
+
+    <div class="selector-actions">
+      <button type="button" class="btn btn--outline-dark" id="sel-reset">重置筛选</button>
+    </div>
+  </div>
+
+  <div class="selector-meta" id="sel-meta">
+    按当前编辑推荐顺序展示全部 {brands.length} 家品牌（未知线路/协议字段不会默认标记为支持）。
+  </div>
+
+  <div class="selector-results" id="sel-results">
+    {brands.map((brand) => (
+      <article class="sel-card">
+        <div class="sel-card__head">
+          <span class="sel-rank">0{brand.rank}</span>
+          <div>
+            <h3><a href={`/brands/${brand.slug}/`}>{brand.name}</a></h3>
+            <p class="sel-tag">{brand.highlightTag}</p>
+          </div>
+          <button type="button" class="coupon-chip" data-copy-code={brand.couponCode}>
+            {brand.couponCode}
+          </button>
+        </div>
+        <div class="sel-plans">
+          {brand.plans.slice(0, 3).map((p) => (
+            <span class={`sel-plan-pill ${p.isHighlight ? 'is-hot' : ''}`}>
+              {p.name} · {p.priceDisplay} · {p.trafficDisplay}
+            </span>
+          ))}
+        </div>
+        <div class="sel-card__foot">
+          <a href={`/brands/${brand.slug}/`} class="btn btn--outline-dark">阅读完整测评</a>
+          <a href={brand.officialUrl} target="_blank" rel="noopener noreferrer nofollow" class="btn btn--primary">
+            官网入口 ↗
+          </a>
+        </div>
+      </article>
+    ))}
+  </div>
+</div>
+
+<style>
+  .selector-widget {
+    border: 1px solid var(--line-dark);
+    border-radius: var(--radius-md);
+    background: var(--paper-50);
+    padding: clamp(1.1rem, 2.5vw, 1.75rem);
+  }
+
+  .selector-controls {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.9rem;
+    align-items: end;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--line-dark);
+  }
+
+  .selector-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .selector-field span {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--ink-muted);
+    font-weight: 700;
+  }
+
+  .selector-field select {
+    min-height: 42px;
+    padding: 0.45rem 0.75rem;
+    border: 1px solid var(--line-dark-strong);
+    border-radius: var(--radius-xs);
+    background: #fff;
+    color: var(--ink-dark);
+    font-size: 0.88rem;
+  }
+
+  .selector-actions {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .selector-meta {
+    padding: 0.9rem 0;
+    font-size: 0.84rem;
+    color: var(--ink-muted);
+  }
+
+  .selector-results {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .sel-card {
+    border: 1px solid var(--line-dark);
+    border-radius: var(--radius-sm);
+    background: #fff;
+    padding: 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .sel-card__head {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 0.75rem;
+    align-items: center;
+  }
+
+  .sel-rank {
+    width: 34px;
+    height: 34px;
+    border-radius: var(--radius-xs);
+    background: var(--navy-900);
+    color: var(--signal-lime);
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 0.84rem;
+    display: grid;
+    place-items: center;
+  }
+
+  .sel-card__head h3 {
+    margin: 0;
+    font-size: 1.05rem;
+  }
+
+  .sel-tag {
+    margin: 0.1rem 0 0;
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+  }
+
+  .sel-plans {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .sel-plan-pill {
+    font-size: 0.78rem;
+    padding: 0.25rem 0.55rem;
+    border-radius: 4px;
+    background: var(--paper-100);
+    border: 1px solid var(--line-dark);
+    color: var(--ink-dark);
+  }
+
+  .sel-plan-pill.is-hot {
+    background: rgba(255, 112, 88, 0.12);
+    border-color: var(--signal-orange);
+    font-weight: 600;
+  }
+
+  .sel-card__foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: auto;
+  }
+
+  .sel-empty {
+    grid-column: 1 / -1;
+    padding: 1.5rem;
+    border: 1px dashed var(--line-dark-strong);
+    border-radius: var(--radius-sm);
+    background: var(--paper-100);
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+  }
+
+  @media (max-width: 900px) {
+    .selector-controls {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .selector-results {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .selector-controls {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  const root = document.getElementById('tizi-selector-root');
+  if (root) {
+    const brands = JSON.parse(root.getAttribute('data-brands') || '[]');
+    const budgetEl = document.getElementById('sel-budget') as HTMLSelectElement;
+    const trafficEl = document.getElementById('sel-traffic') as HTMLSelectElement;
+    const cycleEl = document.getElementById('sel-cycle') as HTMLSelectElement;
+    const clientEl = document.getElementById('sel-client') as HTMLSelectElement;
+    const routeEl = document.getElementById('sel-route') as HTMLSelectElement;
+    const resetBtn = document.getElementById('sel-reset');
+    const metaEl = document.getElementById('sel-meta');
+    const resultsEl = document.getElementById('sel-results');
+
+    function render() {
+      const maxBudget = budgetEl.value === 'all' ? Infinity : Number(budgetEl.value);
+      const minTraffic = trafficEl.value === 'all' ? 0 : Number(trafficEl.value);
+      const cycle = cycleEl.value;
+      const requireVerifiedClient = clientEl.value === 'verified-only';
+      const requireVerifiedRoute = routeEl.value === 'verified-only';
+
+      const matched = brands
+        .map((brand: any) => {
+          if (requireVerifiedClient && (!brand.clients || brand.clients.length === 0)) return null;
+          if (requireVerifiedRoute && brand.routeVerification !== 'verified') return null;
+
+          const matchingPlans = brand.plans.filter((p: any) => {
+            if (cycle !== 'all' && p.billingCycle !== cycle) return false;
+            const monthlyEquivalent = p.billingCycle === 'yearly' ? p.price / 12 : p.price;
+            if (maxBudget !== Infinity && monthlyEquivalent > maxBudget) return false;
+            if (minTraffic > 0) {
+              if (typeof p.trafficGB !== 'number' || p.trafficGB < minTraffic) return false;
+            }
+            return true;
+          });
+
+          if (matchingPlans.length === 0) return null;
+          return { ...brand, matchingPlans };
+        })
+        .filter(Boolean);
+
+      if (metaEl) {
+        metaEl.textContent = `匹配到 ${matched.length} / ${brands.length} 家品牌（严格按真实公开套餐数据筛选，未提供项不默认视为支持）。`;
+      }
+
+      if (!resultsEl) return;
+      if (matched.length === 0) {
+        resultsEl.innerHTML = `<div class="sel-empty">当前筛选条件下没有完全匹配的品牌。说明：目前六家品牌的底层线路、协议与客户端支持清单处于「未提供」状态，若勾选了“仅看已公开核验项”会返回空结果；请放宽筛选条件或在官网核实后选购。</div>`;
+        return;
+      }
+
+      resultsEl.innerHTML = matched
+        .map(
+          (brand: any) => `
+          <article class="sel-card">
+            <div class="sel-card__head">
+              <span class="sel-rank">0${brand.rank}</span>
+              <div>
+                <h3><a href="/brands/${brand.slug}/">${brand.name}</a></h3>
+                <p class="sel-tag">${brand.highlightTag}</p>
+              </div>
+              <button type="button" class="coupon-chip" data-copy-code="${brand.couponCode}">
+                ${brand.couponCode}
+              </button>
+            </div>
+            <div class="sel-plans">
+              ${brand.matchingPlans
+                .map(
+                  (p: any) =>
+                    `<span class="sel-plan-pill ${p.isHighlight ? 'is-hot' : ''}">${p.name} · ${p.priceDisplay} · ${p.trafficDisplay}</span>`
+                )
+                .join('')}
+            </div>
+            <div class="sel-card__foot">
+              <a href="/brands/${brand.slug}/" class="btn btn--outline-dark">阅读完整测评</a>
+              <a href="${brand.officialUrl}" target="_blank" rel="noopener noreferrer nofollow" class="btn btn--primary">官网入口 ↗</a>
+            </div>
+          </article>
+        `
+        )
+        .join('');
+    }
+
+    [budgetEl, trafficEl, cycleEl, clientEl, routeEl].forEach((el) => el?.addEventListener('change', render));
+    resetBtn?.addEventListener('click', () => {
+      budgetEl.value = 'all';
+      trafficEl.value = 'all';
+      cycleEl.value = 'all';
+      clientEl.value = 'all';
+      routeEl.value = 'all';
+      render();
+    });
+  }
+</script>

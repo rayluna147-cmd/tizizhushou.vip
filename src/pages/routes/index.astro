@@ -1,0 +1,26 @@
+---
+import HubTemplate from '../../components/HubTemplate.astro';
+import RouteAtlasDiagram from '../../components/RouteAtlasDiagram.astro';
+import { getArticlesByCategory } from '../../lib/articles';
+
+const articles = await getArticlesByCategory('route');
+---
+
+<HubTemplate
+  title="梯子线路类型专题：中转、BGP 与直连架构解析"
+  seoTitle="梯子线路类型专题：中转梯子、BGP梯子与直连梯子区别 - 梯子助手"
+  description="系统解析中转线路、BGP 多线与公网直连的技术架构差异、晚高峰路由行为与预算取舍，帮助用户看懂梯子线路背后的网络原理。"
+  canonicalPath="/routes/"
+  kicker="ROUTE ARCHITECTURE · 线路图鉴"
+  articles={articles}
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '线路类型专题', url: '/routes/' },
+  ]}
+>
+  <section slot="before-list" class="section band-dark">
+    <div class="container">
+      <RouteAtlasDiagram />
+    </div>
+  </section>
+</HubTemplate>

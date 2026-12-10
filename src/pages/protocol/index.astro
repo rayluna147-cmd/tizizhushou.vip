@@ -1,0 +1,19 @@
+---
+import HubTemplate from '../../components/HubTemplate.astro';
+import { getArticlesByCategory } from '../../lib/articles';
+
+const articles = await getArticlesByCategory('protocol');
+---
+
+<HubTemplate
+  title="梯子协议技术专题：SS、SSR、V2Ray 与 Trojan 对比"
+  seoTitle="梯子协议专题：SS、SSR、V2Ray、Trojan 兼容性与选型指南 - 梯子助手"
+  description="从加密方式、传输特征、客户端兼容性与运维演化出发，全面拆解 Shadowsocks、ShadowsocksR、V2Ray (VMess/VLESS) 与 Trojan 协议。"
+  canonicalPath="/protocol/"
+  kicker="PROTOCOL SPECS · 代理协议"
+  articles={articles}
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '协议技术专题', url: '/protocol/' },
+  ]}
+/>

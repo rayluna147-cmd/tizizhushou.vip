@@ -1,0 +1,26 @@
+---
+import HubTemplate from '../../components/HubTemplate.astro';
+import ClientSelector from '../../components/ClientSelector.astro';
+import { getArticlesByCategory } from '../../lib/articles';
+
+const articles = await getArticlesByCategory('client');
+---
+
+<HubTemplate
+  title="梯子客户端专题：Clash、小火箭、v2rayN、sing-box 选型与教程"
+  seoTitle="梯子客户端推荐 2026：Clash、Shadowrocket、v2rayN、v2rayNG、sing-box 教程 - 梯子助手"
+  description="覆盖 Windows、Mac、Android、iOS 与 Linux 五大操作系统的主流梯子客户端选型与配置详解，附带交互式平台筛选器。"
+  canonicalPath="/clients/"
+  kicker="CLIENT ECOSYSTEM · 客户端教程"
+  articles={articles}
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '客户端专题', url: '/clients/' },
+  ]}
+>
+  <section slot="before-list" class="section band-paper-alt">
+    <div class="container">
+      <ClientSelector />
+    </div>
+  </section>
+</HubTemplate>
